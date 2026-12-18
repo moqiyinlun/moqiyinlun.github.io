@@ -153,9 +153,9 @@ function results() {
 }
 
 const baselines = {
-  bass: [['4dgs','4DGS'], ['gifstream','GIFStream'], ['spacetime','SpacetimeGS'], ['taogS','TaoGS'], ['reference','Ground truth']],
-  dance: [['animatable','Animatable Gaussians'], ['scgs','SC-GS'], ['joint','RePerformer (joint blend)'], ['unet','RePerformer (U-Net skin)']],
-  football: [['reperformer','RePerformer'], ['animatable','Animatable Gaussians'], ['scgs','SC-GS']]
+  bass: [['4dgs','4DGS'], ['gifstream','GIFStream'], ['spacetime','SpacetimeGS'], ['dualgs','TaoGS'], ['reference','Ground truth']],
+  dance: [['animatable','Animatable Gaussians'], ['scgs','SC-GS'], ['joint','Reperformer']],
+  football: [['reperformer','Reperformer'], ['animatable','Animatable Gaussians'], ['scgs','SC-GS']]
 };
 
 // Both halves are encoded in a single frame. Draw two source rectangles into one
