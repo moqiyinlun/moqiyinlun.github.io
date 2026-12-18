@@ -153,7 +153,7 @@ function results() {
 }
 
 const baselines = {
-  bass: [['4dgs','4DGS'], ['gifstream','GIFStream'], ['spacetime','SpacetimeGS'], ['dualgs','DualGS'], ['reference','Ground truth']],
+  bass: [['4dgs','4DGS'], ['gifstream','GIFStream'], ['spacetime','SpacetimeGS'], ['taogS','TaoGS'], ['reference','Ground truth']],
   dance: [['animatable','Animatable Gaussians'], ['scgs','SC-GS'], ['joint','RePerformer (joint blend)'], ['unet','RePerformer (U-Net skin)']],
   football: [['reperformer','RePerformer'], ['animatable','Animatable Gaussians'], ['scgs','SC-GS']]
 };
