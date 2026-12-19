@@ -61,14 +61,14 @@
       <a class="enlarge" href="media/figures/teaser.webp" aria-label="Enlarge the teaser">
         <img src="media/figures/teaser.webp" fetchpriority="high" width="2003" height="812" alt="The dancer performs actions 1, 2, 3 in the recording and 1, 3, 2 in a new traversal of the motion graph.">
       </a>
-      <figcaption><b>One capture, different paths.</b> The dancer originally performs actions <span class="order">1 → 2 → 3</span>. REMIX finds compatible moments in the recording and connects them so that the same dancer can perform <span class="order">1 → 3 → 2</span> from a new viewpoint.</figcaption>
+      <figcaption><b>One capture, different paths.</b> The dancer performs actions <span class="order">1 → 2 → 3</span> in the original recording. REMIX reorders them into <span class="order">1 → 3 → 2</span> with smooth transitions between actions.</figcaption>
     </figure>
 
     <section class="wrap overview" id="overview">
       <div>
         <h2>Overview</h2>
-        <p>Where can a dancer change direction, or a footballer repeat a trick? A single pose rarely tells us. REMIX compares short stretches of 3D motion to find moments where two actions can meet.</p>
-        <p>These connections form a motion graph. Each path through it plays a different sequence of captured actions and precomputed transitions. A viewer can follow a loop or choose the next action as the character moves.</p>
+        <p>REMIX builds a motion graph from a single volumetric recording. It compares short windows of 3D motion and connects compatible segments through smooth transitions.</p>
+        <p>By following different paths through the graph, viewers can reorder actions, loop a movement, or choose the next action during playback.</p>
         <a class="text-link" href="https://www.youtube.com/watch?v=EhR_sO_p9lY" target="_blank" rel="noopener">Watch the full video on YouTube <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="overview-video">
@@ -88,17 +88,18 @@
         <a class="enlarge pipeline" href="media/figures/pipeline.webp" aria-label="Enlarge the REMIX pipeline">
           <img src="media/figures/pipeline.webp" width="3200" height="1085" loading="lazy" alt="Three stages of REMIX with a dancer in a floral dress. Red edges connect compatible motion windows across the original timeline.">
         </a>
-        <figcaption class="steps">
-          <div><h3><span>a</span> Build the motion graph</h3>We track a sparse set of Motion Gaussians across views and time. Matching short trajectories reveals where the performance can jump between distant keyframes.</div>
-          <div><h3><span>b</span> Reconstruct along edges</h3>Dense Performance Gaussians capture appearance. We reconstruct frames along both the recorded sequence and the new connections, so frames that meet in playback agree.</div>
-          <div><h3><span>c</span> Synthesize transitions</h3>Local motion speed sets each transition’s duration. We blend the two windows, then use both as references for as-rigid-as-possible (ARAP) refinement to limit distortion.</div>
+        <figcaption>
+          <b>Overview of REMIX.</b>
+          (a) We track persistent <b>Motion Gaussians</b> to establish long-range 3D correspondences and construct a <b>motion graph</b> with motion-compatible non-local transitions.
+          (b) The graph guides <b>Performance Gaussian reconstruction</b> along sequential and non-local connections, coupling states that may become adjacent during playback.
+          (c) We precompute short transitions for non-local edges and traverse selected graph paths by replaying captured and transition states, enabling branches, loops, and reordered actions.
         </figcaption>
       </figure>
     </section>
 
     <section class="wrap" id="results">
       <h2>More results</h2>
-      <p class="lead">Choose a one-minute performance. The upper track shows the original capture. On the lower track, blue clips replay captured actions and purple segments mark the transitions between them.</p>
+      <p class="lead">We showcase our results in one-minute videos. In each video, the upper track shows the original capture while the lower track shows the recomposed sequence, with captured motion in blue and synthesized transitions in purple.</p>
       <div class="gallery">
         <div class="player result-player">
           <video muted playsinline preload="none" poster="media/results/street.webp" aria-label="Recomposed performance"></video>
@@ -118,11 +119,10 @@
 
     <section class="wrap" id="comparisons">
       <h2>Comparisons</h2>
-      <p class="lead">Drag the divider to reveal either method. Both sides play at 15 fps. Pause and scrub through a transition to compare the same instant across methods.</p>
+      <p class="lead">Here we compare REMIX with existing methods in novel-view reconstruction and avatar transitions.</p>
       <article class="comparison" id="reconstruction">
         <div class="settings">
           <h3>Novel-view reconstruction</h3>
-          <p>Compare REMIX with TaoGS and other methods on the bass sequence. Watch the plucking hand and the thin strings as the player moves. The held-out camera view serves as a reference.</p>
           <div class="label">Compare REMIX with</div>
           <div class="choices methods" role="group" aria-label="Reconstruction method"></div>
         </div>
@@ -131,7 +131,6 @@
       <article class="comparison" id="avatar">
         <div class="settings">
           <h3>Avatar transitions</h3>
-          <p>Each method interpolates its own motion representation over the same source and target windows. <span class="detail"></span></p>
           <div class="choices scenes" role="group" aria-label="Avatar scene"></div>
           <div class="label">Compare REMIX with</div>
           <div class="choices methods" role="group" aria-label="Avatar method"></div>
@@ -142,7 +141,6 @@
 
     <section class="wrap" id="ablations">
       <h2>Ablation studies</h2>
-      <p class="lead">These slow-motion clips isolate one component at a time. The full model plays on the right.</p>
       <div class="study-bar">
         <div class="choices scenes" role="group" aria-label="Ablation study"></div>
         <div class="choices cameras" role="group" aria-label="Tracking camera"></div>
@@ -155,19 +153,18 @@
         </div>
         <div class="pair"><video muted loop playsinline preload="none" aria-label="Ablated method on the left and full REMIX on the right"></video></div>
       </div>
-      <p class="timing" hidden>For side-by-side playback, the 8-frame and 10-frame clips share the same start and end times.</p>
       <div class="evidence">
         <figure>
           <a class="enlarge" href="media/figures/tracking.webp" aria-label="Enlarge the tracking study">
             <img src="media/figures/tracking.webp" loading="lazy" width="2100" height="1491" alt="Tracking ablations with close-ups of the white lettering on the dancer’s red shirt.">
           </a>
-          <figcaption><b>Motion tracking.</b> The lettering on the shirt makes small tracking errors visible. Compare its edges after removing photometric refinement, motion completion, or the anchor loss.</figcaption>
+          <figcaption>Qualitative ablation study on motion gaussians tracking.</figcaption>
         </figure>
         <figure>
           <a class="enlarge" href="media/figures/transition.webp" aria-label="Enlarge the transition study">
             <img src="media/figures/transition.webp" loading="lazy" width="2100" height="1470" alt="A yellow prop in a synthesized transition, with close-ups comparing three ablations and the full model.">
           </a>
-          <figcaption><b>Transition synthesis.</b> The thin yellow prop bends or blurs when local geometry changes across the blend. The full model preserves its outline as the performer swings it.</figcaption>
+          <figcaption>Qualitative ablation study on reconstruction strategy and transition synthesis.</figcaption>
         </figure>
       </div>
     </section>

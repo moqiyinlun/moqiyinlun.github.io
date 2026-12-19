@@ -89,9 +89,7 @@ section p + p { margin-top: 14px }
 .cover:hover img { filter: brightness(.96) }
 .cover:hover span { transform: scale(1.1) }
 .pipeline { margin: 36px 0; border-radius: 0 }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; font-size: 15px }
-.steps h3 { display: flex; align-items: center; font-size: 18px; letter-spacing: -.028em; gap: 9px }
-.steps h3 span { display: inline-grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; color: var(--blue); background: var(--tint); font-size: 15px }
+#method figcaption { font-size: 15px }
 
 /* Result gallery */
 .gallery { display: grid; grid-template-columns: 47% 1fr; align-items: center; gap: 6% }
@@ -131,7 +129,6 @@ section p + p { margin-top: 14px }
 /* One split-view decoder per comparison */
 .comparison { display: grid; grid-template-columns: 33% 1fr; gap: 6%; align-items: center }
 .comparison + .comparison { margin-top: 54px; border-top: 1px solid var(--rule); padding-top: 54px }
-.settings p { font-size: 15px }
 .label { margin: 28px 0 10px }
 .choices { gap: 8px; flex-wrap: wrap }
 .choices button { border: 1px solid #d8deeb; color: #38435a; border-radius: 10px; font-size: 14px; font-weight: 550; min-height: 40px; padding: 7px 14px; line-height: 1.4; letter-spacing: -.01em }
@@ -166,7 +163,6 @@ section p + p { margin-top: 14px }
 .pair { position: relative; width: 100%; aspect-ratio: 2 }
 .pair video { cursor: pointer }
 .pair::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--rule) }
-.timing { font-size: 13px; margin-top: 12px }
 .evidence { margin-top: 58px; gap: 6%; font-size: 15px }
 .evidence .enlarge { border-radius: 0; margin-bottom: 20px }
 footer { padding: 30px 0; border-top: 1px solid var(--rule); font-size: 14px; font-weight: 540; color: var(--slate) }
@@ -187,7 +183,6 @@ footer svg { width: 16px }
   .tracks button { gap: 8px; min-height: 63px; padding: 5px; font-size: 13px }
   .tracks img { width: 43px; height: 51px }
   .choices button { font-size: 13px; padding: 7px 11px }
-  .steps { gap: 22px }
   .comparison { grid-template-columns: 38% 1fr }
 }
 @media (max-width: 760px) {
@@ -210,9 +205,8 @@ footer svg { width: 16px }
   section.wrap { display: block; padding: 40px 0 }
   section.overview { margin-top: 37px }
   .overview-video { margin-top: 24px }
-  .steps, .gallery, .comparison, .evidence { grid-template-columns: 1fr; gap: 24px }
+  .gallery, .comparison, .evidence { grid-template-columns: 1fr; gap: 24px }
   .pipeline { margin: 23px 0 }
-  .steps h3 { margin-bottom: 6px }
   .lead { margin-bottom: 25px }
   .gallery { gap: 15px }
   .result-player { width: min(100%, 450px); justify-self: center }

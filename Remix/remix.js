@@ -216,11 +216,6 @@ function comparison(root) {
   };
   function scene(id) {
     area.dataset.scene = id;
-    if (id !== 'bass') {
-      $('.detail', root).textContent = id === 'dance'
-        ? 'Follow the loose sleeves and the hem as the dancer turns.'
-        : 'Follow the outline of the ball as it crosses the player’s legs.';
-    }
     function method(key) {
       left.textContent = baselines[id].find(([slug]) => slug === key)[1];
       slider.setAttribute('aria-label', 'Compare ' + left.textContent + ' with REMIX');
@@ -266,7 +261,6 @@ function studies() {
   function change(id) {
     study = id;
     cameras.hidden = study !== 'tracking';
-    $('.timing', root).hidden = study !== 'transition';
     options(variants, tests[study], show);
     show(tests[study][0][0]);
   }
