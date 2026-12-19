@@ -1,279 +1,226 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-    <title>Zhehao Shen</title>
-
-    <!-- Meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <!-- Bootstrap CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom Styles -->
-    <style>
-          body {
-            font-family: 'sans-serif';
-            font-size: 16px;
-            background-color: #FFFFFF;
-            color: #4F6071;
-          }
-          #header {
-            background-color: #f4f4f4;
-            /*background-color: #FFFFFF;*/
-            display: flex;
-            align-items: flex-end;
-            padding-top:60px;
-            padding-bottom:60px;
-          }
-          #footer {
-            background-color: #FFFFFF;
-            padding:60px;
-          }
-          #portrait {
-            border: 3px solid white;
-          }
-          #header-text {
-            margin-top: 60px;
-            margin-left: 220px;
-          }
-          #header-text-name {
-            font-size: 40px;
-          }
-          #header-text-email {
-            font-size: 20px;
-            font-style: italic;
-          }
-          .header-text-desc {
-            font-size: 20px;
-          }
-          .vspace-top {
-            margin-top: 30px;
-          }
-          .vspace-top-news {
-              margin-top: 15px;
-          }
-          .paper-image {
-            width: 150px;
-          }
-          .news-date {
-              font-weight: bold;
-          }
-          .paper-title {
-            font-weight: bold;
-          }
-          .paper-authors {
-            font-style: italic;
-          }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhehao Shen (沈哲灏) | 4D Reconstruction &amp; Neural Rendering</title>
+  <meta name="description" content="Zhehao Shen’s research on 4D reconstruction, human avatars, neural rendering and 3D scene generation. Publications, projects, awards and contact information.">
+  <link rel="stylesheet" href="css/profile.css">
 </head>
-
 <body>
-    <div id='header'>
-        <div class='container'>
-            <div class='row'>
-                <div class="col-sm-3 offset-sm-1">
-                    <img src='images/my.png' class='img-fluid'>
-                </div>
+  <svg class="icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="project-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="paper-icon" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="video-icon" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="dataset-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></symbol>
+  </svg>
 
-                <div class="col">
-                  <div id='header-text-name'>
-                      Zhehao Shen (沈哲灏)
-                  </div>
-                  <div id='header-text-email'>
-                    shenzhh@shanghaitech.edu.cn
-                  </div>
-                  <div>
-                    <a href="https://github.com/moqiyinlun">[GitHub]</a>
-                    <a href="https://scholar.google.cz/citations?user=Qk3JOOUAAAAJ">[Google Scholar]</a>
-                    <!-- <a href="docs/Anpei_CV.pdf">[Download CV]</a> -->
-                    <br><br>
-                  </div>
-                    <div id='header-text-email'>
-                        <p>
-                          <!-- I am a Third-year Ph.D. candidate at VRVC Lab, <a href="https://www.shanghaitech.edu.cn/"> ShanghaiTech University</a>, advised by  <a href="http://xu-lan.com/">Prof. Lan Xu</a>. I also work closely with <a href="http://www.yu-jingyi.com/cv/">Prof. Jingyi Yu</a>. Before that, I received my Bachelor degree in 2020 from  <a href="https://www.hdu.edu.cn/"> Hangzhou Dianzi University</a>.
-                          <br><br>
-                            My research interest lies in Neural Modeling and Rendering, including 3D Reconstruction, <strong>Human Performance Capture</strong>, and <strong>Volumetric Video</strong>. 
-                          <br><br>
-                          I'm looking for an internship or a postdoctoral position. Please feel free to contact me through the email. -->
-
-
-
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
+  <header id="header">
+    <div class="wrap profile">
+      <img class="portrait" src="images/home/portrait.webp" alt="Zhehao Shen" width="480" height="480">
+      <div>
+        <h1>Zhehao Shen <span lang="zh-Hans">沈哲灏</span></h1>
+        <a class="email" href="mailto:shenzhh2025@shanghaitech.edu.cn">shenzhh2025@shanghaitech.edu.cn</a>
+        <nav aria-label="Profiles and sections">
+          <a href="https://github.com/moqiyinlun">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=Qk3JOOUAAAAJ">Google Scholar</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
+          <a href="#awards">Awards</a>
+        </nav>
+        <p>I’m a second-year master’s student in Computer Science and Technology at the School of Information Science and Technology, <a href="https://www.shanghaitech.edu.cn/">ShanghaiTech University</a>. My advisor is <a class="advisor" href="https://sist.shanghaitech.edu.cn/xulan1_en/main.htm">Prof. Lan Xu</a>, and I also work closely with <a class="advisor" href="https://www.yu-jingyi.com/cv/">Prof. Jingyi Yu</a>.</p>
+        <p>I earned my bachelor’s degree from ShanghaiTech in 2025. As an undergraduate, I was advised by <a class="advisor" href="https://www.yu-jingyi.com/cv/">Prof. Jingyi Yu</a> and <a class="advisor" href="https://sist.shanghaitech.edu.cn/xulan1_en/main.htm">Prof. Lan Xu</a> at the <a href="https://vic.shanghaitech.edu.cn/vrvc/en/">ShanghaiTech VRVC Lab</a>.</p>
+        <p>My research focuses on <strong>4D reconstruction</strong>, <strong>human avatars</strong>, and <strong>neural rendering</strong>. More recently, I’ve become interested in <strong>generative 3D modeling</strong>, <strong>spatial intelligence</strong>, and <strong>world models</strong>.</p>
+        <p><strong>I’m looking for research and engineering roles in these areas.</strong></p>
+      </div>
     </div>
+  </header>
 
-
-    <div class='container'>
-        <div class='row vspace-top'>
-            <div class='col offset-sm-1'>
-                <!-- <h1>Bio</h1>
-                <p>
-                    I am a second-year graduate student at VRVC Lab, <a href="https://www.shanghaitech.edu.cn/"> ShanghaiTech University</a>, advised by  <a href="http://xu-lan.com/">Prof. Lan Xu</a>. Before that, I received my Bachelor degree in 2020 from  <a href="https://www.hdu.edu.cn/"> Hangzhou Dianzi University</a>.
-                    <br><br>
-                    My research interest lies in computer vision, including 3D reconstruction, <strong>human volumetric capture</strong>, and <strong>neural rendering</strong>. I have a greate passion on data structures and new algorithms.
-                    <br>
-
-                </p> -->
-
-
-
-                <div class='vspace-top'>
-                    <h1>Publications</h1>
-                </div>
-
-                <div class='row vspace-top'>
-                  <div class="col-sm-3">
-                      <!-- <source src="images/neuralfusion.mp4" type="video/mp4"> -->
-                      <img src='images/Reperformance.jpg' class='img-fluid'>
-
-
-                  </div>
-
-                  <div class="col">
-                    <div class='paper-title'>
-                      RePerformer: Immersive Human-centric Volumetric Videos from Playback to Photoreal Reperformance
-                    </div>
-                    <div class='paper-desc'>
-                      CVPR 2025
-                    </div>
-                    <div class='paper-authors'>
-                      Yuheng Jiang*, <u>Zhehao Shen*</u>, Chengcheng Guo, Yu Hong, Zhuo Su, Yingliang Zhang, Marc Habermann, Lan Xu
-                    </div>
-                    <div>
-                          
-                          <a href="https://moqiyinlun.github.io/Reperformer/">[Project page]</a>
-                          <a href="https://arxiv.org/abs/2503.12242v1">[Paper]</a>
-                          <a href="https://github.com/HiFi-Human/Reperformer">[Code]</a>
-                    </div>
-                  </div>
-              </div>
-                <div class='row vspace-top'>
-                  <div class="col-sm-3">
-                      <!-- <source src="images/neuralfusion.mp4" type="video/mp4"> -->
-                      <img src='images/DualGS_less.jpg' class='img-fluid'>
-                  </div>
-
-                  <div class="col">
-                    <div class='paper-title'>
-                      Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric Videos
-                    </div>
-                    <div class='paper-desc'>
-                      SIGGRAPH Asia 2024 (TOG)
-                    </div>
-                    <div class='paper-authors'>
-                      Yuheng Jiang, <u>Zhehao Shen</u>, Yu Hong, Chengcheng Guo, Yize Wu, Yingliang Zhang, Jingyi Yu, Lan Xu
-                    </div>
-                    <div>
-                          
-                          <a href="https://nowheretrix.github.io/DualGS/">[Project page]</a>
-                          <a href="https://arxiv.org/pdf/2409.08353">[Paper]</a>
-                          <a href="https://github.com/HiFi-Human/DualGS">[Code]</a>
-                    </div>
-                  </div>
-              </div>
-
-                
-              
-                <div class='row vspace-top'>
-                  <div class="col-sm-3">
-                      <!-- <source src="images/neuralfusion.mp4" type="video/mp4"> -->
-                      <video width="100%" playsinline="" autoplay="" loop="" preload="" muted="">
-                      <source src='images/HiFi4G.mp4' class='video/mp4'>
-
-                  </div>
-
-                  <div class="col">
-                    <div class='paper-title'>
-                      HiFi4G: High-Fidelity Human Performance Rendering via Compact Gaussian Splatting
-                    </div>
-                    <div class='paper-desc'>
-                      CVPR 2024
-                    </div>
-                    <div class='paper-authors'>
-                      Yuheng Jiang, <u>Zhehao Shen</u>, Penghao Wang, Zhuo Su, Yu Hong, Yingliang Zhang, Jingyi Yu, Lan Xu
-                    </div>
-                    <div>
-                          
-                          <a href="https://nowheretrix.github.io/HiFi4G/">[Project page]</a>
-                          <a href="https://arxiv.org/pdf/2312.03461.pdf">[Paper]</a>
-                          <!-- <a href="https://github.com/apchenstu/sofgan">[Code]</a> -->
-                    </div>
-                  </div>
-              </div>
-
-
-                <div class='row vspace-top'>
-                  <div class="col-sm-3">
-                    <video width="100%" playsinline="" autoplay="" loop="" preload="" muted="">
-                    <source src="images/Instant-NVR.mp4" type="video/mp4">
-                    </video>
-                  </div>
-
-
-                  <div class="col">
-                    <div class='paper-title'>
-                      Instant-NVR: Instant Neural Volumetric Rendering for Human-object Interactions from Monocular RGBD Stream
-                    </div>
-                    <div class='paper-desc'>
-                      CVPR 2023
-                    </div>
-                    <div class='paper-authors'>
-                      Yuheng Jiang*, Kaixin Yao*, Zhuo Su, <u>Zhehao Shen</u>, Haimin Luo, Lan Xu
-                    </div>
-                    <div>
-                          
-                          <a href="https://nowheretrix.github.io/Instant-NVR/">[Project page]</a>
-                          <a href="https://arxiv.org/pdf/2304.03184">[Paper]</a>
-                          <!-- <a href="https://github.com/apchenstu/sofgan">[Code]</a> -->
-                    </div>
-                  </div>
-                </div>
-
-                <div class='vspace-top'>
-                  <h1>Experience</h1>
-              </div>
-
-              <div class='row experience'>
-                  <!-- <div class="col-sm-3">
-                      <img src='images/meta.jpg' class='img-fluid'>
-                  </div>
-
-                  <div class="col">
-                   <b>
-                    <a class="highlight-text" href="https://about.facebook.com/">Meta Platforms, Inc.</a> Redmond, WA, USA
-                   </b>
-                    <div class='paper-desc'>
-                      <b>
-                        Research Scientist Intern 
-                      </b>
-                        - (Sept.2022~Mar.2023)
-                    </div>
-                    <div class='mentor'>
-                     Mentors:   <a class="highlight-text" href="https://www.cs.unc.edu/~rohanc/">Rohan Chabra</a>, <a class="highlight-text" href="https://tom.ai/">Tomasz Malisiewicz</a>, <a class="highlight-text" href="https://campar.in.tum.de/Main/MiraSlavcheva.html">Mira Slavcheva</a>
-                    </div>
-                   
-                  </div> -->
-              </div>
-
-                
+  <main class="wrap">
+    <section id="publications" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <h2 id="publications-title">Publications</h2>
+      </div>
+      <div id="papers">
+        <article class="publication" id="remix">
+          <a class="thumbnail" href="Remix/index.html" tabindex="-1" aria-hidden="true">
+            <video playsinline loop muted preload="none" poster="images/home/remix.webp" src="images/home/remix.mp4" aria-label="Interactive playback of a captured dance"></video>
+          </a>
+          <div>
+            <div class="venue">3DV 2027</div>
+            <h3><a href="Remix/index.html">REMIX: Temporal Recomposition of Human-centric Volumetric Videos via Graph-Structured Gaussian Representation</a></h3>
+            <p class="authors"><strong>Zhehao&nbsp;Shen*</strong>, Yile&nbsp;Chen*, Zidong&nbsp;Song, Yu&nbsp;Hong, Yuanji&nbsp;Lu, Kai&nbsp;Wang, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="Remix/index.html"><svg aria-hidden="true"><use href="#project-icon"/></svg>Project</a>
+              <a href="https://www.youtube.com/watch?v=EhR_sO_p9lY"><svg aria-hidden="true"><use href="#video-icon"/></svg>Video</a>
             </div>
+          </div>
+        </article>
+
+        <article class="publication" id="taogs">
+          <a class="thumbnail" href="https://guochch.github.io/TaoGS/" tabindex="-1" aria-hidden="true">
+            <img src="images/home/taogs.webp" alt="TaoGS captures performers with a staff, a pipa and an umbrella">
+          </a>
+          <div>
+            <div class="venue">SIGGRAPH Asia 2025</div>
+            <h3><a href="https://guochch.github.io/TaoGS/">Topology-Aware Optimization of Gaussian Primitives for Human-Centric Volumetric Videos</a></h3>
+            <p class="authors">Yuheng&nbsp;Jiang*, Chengcheng&nbsp;Guo*, Yize&nbsp;Wu, Yu&nbsp;Hong, Shengkun&nbsp;Zhu, <strong>Zhehao&nbsp;Shen</strong>, Yingliang&nbsp;Zhang, Shaohui&nbsp;Jiao, Zhuo&nbsp;Su, Lan&nbsp;Xu, Marc&nbsp;Habermann, Christian&nbsp;Theobalt</p>
+            <div class="links">
+              <a href="https://guochch.github.io/TaoGS/"><svg aria-hidden="true"><use href="#project-icon"/></svg>Project</a>
+              <a href="https://arxiv.org/abs/2509.07653"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+              <a href="https://github.com/HiFi-Human/TaoGS"><svg aria-hidden="true"><use href="#code-icon"/></svg>Code</a>
+              <a href="https://github.com/HiFi-Human/TaoGS_Dataset"><svg aria-hidden="true"><use href="#dataset-icon"/></svg>Dataset</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication" id="beam">
+          <a class="thumbnail" href="https://doi.org/10.1145/3746027.3755233" tabindex="-1" aria-hidden="true">
+            <img src="images/home/beam.webp" alt="A captured performance under different lighting conditions">
+          </a>
+          <div>
+            <div class="venue">ACM MM 2025</div>
+            <h3><a href="https://doi.org/10.1145/3746027.3755233">BEAM: Bridging Physically-based Rendering and Gaussian Modeling for Relightable Volumetric Video</a></h3>
+            <p class="authors">Yu&nbsp;Hong*, Yize&nbsp;Wu*, <strong>Zhehao&nbsp;Shen</strong>, Chengcheng&nbsp;Guo, Yuheng&nbsp;Jiang, Yingliang&nbsp;Zhang, Qiang&nbsp;Hu, Jingyi&nbsp;Yu, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="https://doi.org/10.1145/3746027.3755233"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+              <a href="https://arxiv.org/abs/2502.08297"><svg aria-hidden="true"><use href="#paper-icon"/></svg>arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication" id="dynamic-gaussian-streams">
+          <a class="thumbnail" href="https://doi.org/10.1109/MMSP64401.2025.11324257" tabindex="-1" aria-hidden="true">
+            <img src="images/home/mmsp.png" alt="Volumetric capture and playback on iPad, in XR and in Unity" loading="lazy">
+          </a>
+          <div>
+            <div class="venue">IEEE MMSP 2025</div>
+            <h3><a href="https://doi.org/10.1109/MMSP64401.2025.11324257">Dynamic Gaussian Streams for Volumetric Video via Codebook-Based Quantization</a></h3>
+            <p class="authors"><strong>Zhehao&nbsp;Shen</strong>, Yiwen&nbsp;Cai, Yuanji&nbsp;Lu, Yu&nbsp;Hong, Yize&nbsp;Wu, Meihan&nbsp;Zheng, Yingliang&nbsp;Zhang, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="https://doi.org/10.1109/MMSP64401.2025.11324257"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication" id="reperformer">
+          <a class="thumbnail" href="Reperformer/index.html" tabindex="-1" aria-hidden="true">
+            <img src="images/home/reperformer.webp" alt="Musicians in the recorded and reanimated performances" loading="lazy">
+          </a>
+          <div>
+            <div class="venue">CVPR 2025</div>
+            <h3><a href="Reperformer/index.html">RePerformer: Immersive Human-centric Volumetric Videos from Playback to Photoreal Reperformance</a></h3>
+            <p class="authors">Yuheng&nbsp;Jiang*, <strong>Zhehao&nbsp;Shen*</strong>, Chengcheng&nbsp;Guo, Yu&nbsp;Hong, Zhuo&nbsp;Su, Yingliang&nbsp;Zhang, Marc&nbsp;Habermann, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="Reperformer/index.html"><svg aria-hidden="true"><use href="#project-icon"/></svg>Project</a>
+              <a href="https://arxiv.org/abs/2503.12242"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+              <a href="https://github.com/HiFi-Human/Reperformer"><svg aria-hidden="true"><use href="#code-icon"/></svg>Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication" id="dualgs">
+          <a class="thumbnail" href="https://nowheretrix.github.io/DualGS/" tabindex="-1" aria-hidden="true">
+            <img src="images/home/dualgs.webp" alt="A group of musicians captured with DualGS" loading="lazy">
+          </a>
+          <div>
+            <div class="venue">SIGGRAPH Asia 2024 (TOG)</div>
+            <h3><a href="https://nowheretrix.github.io/DualGS/">Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric Videos</a></h3>
+            <p class="authors">Yuheng&nbsp;Jiang, <strong>Zhehao&nbsp;Shen</strong>, Yu&nbsp;Hong, Chengcheng&nbsp;Guo, Yize&nbsp;Wu, Yingliang&nbsp;Zhang, Jingyi&nbsp;Yu, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="https://nowheretrix.github.io/DualGS/"><svg aria-hidden="true"><use href="#project-icon"/></svg>Project</a>
+              <a href="https://arxiv.org/abs/2409.08353"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+              <a href="https://github.com/HiFi-Human/DualGS"><svg aria-hidden="true"><use href="#code-icon"/></svg>Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication" id="hifi4g">
+          <a class="thumbnail" href="https://nowheretrix.github.io/HiFi4G/" tabindex="-1" aria-hidden="true">
+            <video playsinline loop muted preload="none" poster="images/home/hifi4g.webp" src="images/home/hifi4g.mp4" aria-label="A violinist rendered before and after compression"></video>
+          </a>
+          <div>
+            <div class="venue">CVPR 2024</div>
+            <h3><a href="https://nowheretrix.github.io/HiFi4G/">HiFi4G: High-Fidelity Human Performance Rendering via Compact Gaussian Splatting</a></h3>
+            <p class="authors">Yuheng&nbsp;Jiang, <strong>Zhehao&nbsp;Shen</strong>, Penghao&nbsp;Wang, Zhuo&nbsp;Su, Yu&nbsp;Hong, Yingliang&nbsp;Zhang, Jingyi&nbsp;Yu, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="https://nowheretrix.github.io/HiFi4G/"><svg aria-hidden="true"><use href="#project-icon"/></svg>Project</a>
+              <a href="https://arxiv.org/abs/2312.03461"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication" id="instant-nvr">
+          <a class="thumbnail" href="https://nowheretrix.github.io/Instant-NVR/" tabindex="-1" aria-hidden="true">
+            <video playsinline loop muted preload="none" poster="images/home/instant-nvr.webp" src="images/home/instant-nvr.mp4" aria-label="Reconstruction of a person interacting with an object"></video>
+          </a>
+          <div>
+            <div class="venue">CVPR 2023</div>
+            <h3><a href="https://nowheretrix.github.io/Instant-NVR/">Instant-NVR: Instant Neural Volumetric Rendering for Human-object Interactions from Monocular RGBD Stream</a></h3>
+            <p class="authors">Yuheng&nbsp;Jiang*, Kaixin&nbsp;Yao*, Zhuo&nbsp;Su, <strong>Zhehao&nbsp;Shen</strong>, Haimin&nbsp;Luo, Lan&nbsp;Xu</p>
+            <div class="links">
+              <a href="https://nowheretrix.github.io/Instant-NVR/"><svg aria-hidden="true"><use href="#project-icon"/></svg>Project</a>
+              <a href="https://arxiv.org/abs/2304.03184"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="note">* Equal contribution</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
+      <article class="project">
+        <h3>Few-View SHARP</h3>
+        <div>
+          <p>I integrated Depth Anything 3 (DA3) with Apple’s SHARP to extend it from a single image to two or three views. The model predicts a 3D Gaussian scene in one forward pass for novel view synthesis.</p>
+          <p class="techniques">Sparse-view reconstruction · Feed-forward inference · Novel view synthesis</p>
         </div>
-    </div>
+      </article>
+      <article class="project">
+        <div>
+          <h3>Panorama to 3D</h3>
+          <em>Under review</em>
+        </div>
+        <div>
+          <p>We generate a complete 3D Gaussian scene from a single panorama. The scene can be rendered along new camera paths, with motion parallax as the camera moves away from the capture point.</p>
+          <p class="techniques">Panoramic scene generation · 3D Gaussian splatting · Free-viewpoint rendering</p>
+        </div>
+      </article>
+    </section>
 
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="section-heading"><h2 id="awards-title">Honors &amp; Awards</h2></div>
+      <ul class="awards">
+        <li><span>2026</span>National Scholarship</li>
+        <li><span>2026</span>Hua Hong Scholarship</li>
+        <li><span>2025</span>Outstanding Graduate, ShanghaiTech University</li>
+        <li><span>2022–2026</span>Merit Student, ShanghaiTech University (Top 5%)</li>
+      </ul>
+    </section>
+  </main>
 
-    <div id='footer' class='vspace-top'>
-    <div>
-
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <!-- Include all compiled plugins (below), or include individual files as needed -->
-    <script src="js/bootstrap.min.js"></script>
+  <script>
+    // Only play previews while they are visible.
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const visible = new Set();
+    function updatePreviews() {
+      for (const video of document.querySelectorAll('video')) {
+        if (visible.has(video) && !reduced.matches && !document.hidden) video.play().catch(() => {});
+        else video.pause();
+      }
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      updatePreviews();
+    });
+    document.querySelectorAll('video').forEach(video => observer.observe(video));
+    reduced.addEventListener('change', updatePreviews);
+    document.addEventListener('visibilitychange', updatePreviews);
+  </script>
 </body>
-
 </html>
