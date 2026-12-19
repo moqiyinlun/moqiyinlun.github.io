@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zhehao Shen (沈哲灏) | 4D Reconstruction &amp; Neural Rendering</title>
-  <meta name="description" content="Zhehao Shen’s research on 4D reconstruction, human avatars, neural rendering and 3D scene generation. Publications, projects, awards, academic service and contact information.">
+  <meta name="description" content="Zhehao Shen’s research on 4D reconstruction, human avatars, neural rendering and 3D scene generation. Publications, projects, talks, awards, academic service and contact information.">
   <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
@@ -27,6 +27,7 @@
           <a href="https://scholar.google.com/citations?user=Qk3JOOUAAAAJ">Google Scholar</a>
           <a href="#publications">Publications</a>
           <a href="#projects">Projects</a>
+          <a href="#talks">Talks</a>
           <a href="#awards">Awards</a>
           <a href="#service">Service</a>
         </nav>
@@ -191,6 +192,32 @@
       </article>
     </section>
 
+    <section id="talks" aria-labelledby="talks-title">
+      <div class="section-heading"><h2 id="talks-title">Talks &amp; Collaborations</h2></div>
+      <article class="talk" lang="zh-Hans">
+        <a class="thumbnail" href="images/home/web3d-talk.jpg" aria-label="放大查看现场照片">
+          <img src="images/home/web3d-talk.jpg" width="1706" height="1279" loading="lazy" alt="沈哲灏在第四届中国三维互联网技术研讨会上分享动态场景重建的挑战">
+        </a>
+        <div>
+          <div class="venue">学术报告 · <time datetime="2026-10">2026 年 10 月</time> · 厦门</div>
+          <h3>可推流的动态高斯泼溅</h3>
+          <p class="event">第四届中国三维互联网技术研讨会——AI 赋能 Web3D 引擎技术新进展</p>
+          <p>我介绍了动态高斯泼溅在体积视频推流中的应用，并讨论了稀疏视角、相机移动和背景快速变化给动态场景重建带来的挑战。</p>
+        </div>
+      </article>
+      <article class="talk" lang="zh-Hans">
+        <a class="thumbnail" href="images/home/mangotv-storm.mp4" aria-label="放大播放风暴时刻特效展示">
+          <video playsinline loop muted preload="none" poster="images/home/mangotv-storm.webp" src="images/home/mangotv-storm.mp4" aria-label="镜头环绕定格在空中的舞者"></video>
+          <span class="duration" aria-hidden="true">▶ 0:10</span>
+        </a>
+        <div>
+          <div class="venue">项目合作 · 芒果 TV · 2026 年</div>
+          <h3>《舞蹈新风暴》“风暴时刻”特效探索</h3>
+          <p>我参与了“风暴时刻”的特效实验，尝试用 3D Gaussian Splatting 重建舞者腾空的瞬间。动作定格后，虚拟镜头仍能环绕舞者移动，呈现不同视角下的空中姿态。</p>
+        </div>
+      </article>
+    </section>
+
     <section id="awards" aria-labelledby="awards-title">
       <div class="section-heading"><h2 id="awards-title">Honors &amp; Awards</h2></div>
       <ul class="awards">
@@ -213,13 +240,19 @@
     </section>
   </main>
 
+  <dialog id="media-viewer" lang="zh-Hans" aria-label="现场照片与特效展示">
+    <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+  </dialog>
+
   <script>
     // Only play previews while they are visible.
+    const viewer = document.getElementById('media-viewer');
+    const previews = document.querySelectorAll('main video');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const visible = new Set();
     function updatePreviews() {
-      for (const video of document.querySelectorAll('video')) {
-        if (visible.has(video) && !reduced.matches && !document.hidden) video.play().catch(() => {});
+      for (const video of previews) {
+        if (visible.has(video) && !reduced.matches && !document.hidden && !viewer.open) video.play().catch(() => {});
         else video.pause();
       }
     }
@@ -230,9 +263,32 @@
       }
       updatePreviews();
     });
-    document.querySelectorAll('video').forEach(video => observer.observe(video));
+    previews.forEach(video => observer.observe(video));
     reduced.addEventListener('change', updatePreviews);
     document.addEventListener('visibilitychange', updatePreviews);
+
+    for (const link of document.querySelectorAll('.talk .thumbnail')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+        event.preventDefault();
+        const media = link.querySelector('video, img').cloneNode();
+        viewer.append(media);
+        viewer.showModal();
+        updatePreviews();
+        if (media instanceof HTMLVideoElement) {
+          media.controls = true;
+          media.muted = true;
+          media.play().catch(() => {});
+        }
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      viewer.querySelector('video, img')?.remove();
+      updatePreviews();
+    });
   </script>
 </body>
 </html>
