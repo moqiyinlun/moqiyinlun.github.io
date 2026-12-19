@@ -62,7 +62,7 @@
 
         <article class="publication" id="taogs">
           <a class="thumbnail" href="https://guochch.github.io/TaoGS/" tabindex="-1" aria-hidden="true">
-            <img src="images/home/taogs.webp" alt="TaoGS captures performers with a staff, a pipa and an umbrella">
+            <video playsinline loop muted preload="none" poster="images/home/taogs.webp" src="images/home/taogs.mp4" aria-label="Performers open a parasol, extend a staff and draw two swords"></video>
           </a>
           <div>
             <div class="venue">SIGGRAPH Asia 2025</div>
@@ -78,16 +78,16 @@
         </article>
 
         <article class="publication" id="beam">
-          <a class="thumbnail" href="https://doi.org/10.1145/3746027.3755233" tabindex="-1" aria-hidden="true">
-            <img src="images/home/beam.webp" alt="A captured performance under different lighting conditions">
-          </a>
+          <div class="thumbnail">
+            <video playsinline loop muted preload="none" poster="images/home/beam.webp" src="images/home/beam.mp4" aria-label="The same dance rendered under different lighting conditions"></video>
+          </div>
           <div>
             <div class="venue">ACM MM 2025</div>
             <h3><a href="https://doi.org/10.1145/3746027.3755233">BEAM: Bridging Physically-based Rendering and Gaussian Modeling for Relightable Volumetric Video</a></h3>
             <p class="authors">Yu&nbsp;Hong*, Yize&nbsp;Wu*, <strong>Zhehao&nbsp;Shen</strong>, Chengcheng&nbsp;Guo, Yuheng&nbsp;Jiang, Yingliang&nbsp;Zhang, Qiang&nbsp;Hu, Jingyi&nbsp;Yu, Lan&nbsp;Xu</p>
             <div class="links">
               <a href="https://doi.org/10.1145/3746027.3755233"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Paper</a>
-              <a href="https://arxiv.org/abs/2502.08297"><svg aria-hidden="true"><use href="#paper-icon"/></svg>arXiv</a>
+              <a href="images/home/beam-demo.mp4" data-beam-demo aria-haspopup="dialog"><svg aria-hidden="true"><use href="#video-icon"/></svg>Demo</a>
             </div>
           </div>
         </article>
@@ -108,7 +108,7 @@
 
         <article class="publication" id="reperformer">
           <a class="thumbnail" href="Reperformer/index.html" tabindex="-1" aria-hidden="true">
-            <img src="images/home/reperformer.webp" alt="Musicians in the recorded and reanimated performances" loading="lazy">
+            <video playsinline loop muted preload="none" poster="images/home/reperformer.webp" src="images/home/reperformer.mp4" aria-label="Violinists and percussionists performing the same motions side by side"></video>
           </a>
           <div>
             <div class="venue">CVPR 2025</div>
@@ -124,7 +124,7 @@
 
         <article class="publication" id="dualgs">
           <a class="thumbnail" href="https://nowheretrix.github.io/DualGS/" tabindex="-1" aria-hidden="true">
-            <img src="images/home/dualgs.webp" alt="A group of musicians captured with DualGS" loading="lazy">
+            <video playsinline loop muted preload="none" poster="images/home/dualgs.webp" src="images/home/dualgs.mp4" aria-label="A moving viewpoint around an ensemble of musicians"></video>
           </a>
           <div>
             <div class="venue">SIGGRAPH Asia 2024 (TOG)</div>
@@ -244,15 +244,31 @@
     <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
   </dialog>
 
+  <dialog id="beam-demo" aria-labelledby="beam-title">
+    <form method="dialog">
+      <h2 id="beam-title">BEAM <span>Relightable volumetric video</span></h2>
+      <button aria-label="Close demo" autofocus>×</button>
+    </form>
+    <video playsinline controls preload="none" poster="images/home/beam.webp" aria-label="BEAM video highlights" aria-describedby="beam-caption"></video>
+    <div class="chapters" role="group" aria-label="Jump to a scene">
+      <button data-start="0" data-caption="BEAM uses the lighting in each panorama to relight the same captured performance."><span>0:00</span>Relighting</button>
+      <button data-start="15" data-caption="The camera moves through a group of dancers as the stage lights change."><span>0:15</span>Virtual stage</button>
+      <button data-start="20" data-caption="Changing the light color in Unity changes how the dancers appear on stage."><span>0:20</span>Unity</button>
+      <button data-start="28" data-caption="The headset tracks the viewer’s perspective as the dancer moves through a virtual classroom."><span>0:28</span>VR playback</button>
+    </div>
+    <p id="beam-caption"></p>
+  </dialog>
+
   <script>
     // Only play previews while they are visible.
     const viewer = document.getElementById('media-viewer');
+    const demo = document.getElementById('beam-demo');
     const previews = document.querySelectorAll('main video');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const visible = new Set();
     function updatePreviews() {
       for (const video of previews) {
-        if (visible.has(video) && !reduced.matches && !document.hidden && !viewer.open) video.play().catch(() => {});
+        if (visible.has(video) && !reduced.matches && !document.hidden && !viewer.open && !demo.open) video.play().catch(() => {});
         else video.pause();
       }
     }
@@ -282,11 +298,48 @@
         }
       });
     }
-    viewer.addEventListener('click', event => {
-      if (event.target === viewer) viewer.close();
-    });
+    for (const dialog of [viewer, demo]) {
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
     viewer.addEventListener('close', () => {
       viewer.querySelector('video, img')?.remove();
+      updatePreviews();
+    });
+
+    const player = demo.querySelector('video');
+    const chapters = [...demo.querySelectorAll('[data-start]')];
+    const caption = document.getElementById('beam-caption');
+    function updateChapter() {
+      const current = chapters.filter(button => player.currentTime >= Number(button.dataset.start)).pop();
+      if (!current || current.hasAttribute('aria-current')) return;
+      demo.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      current.setAttribute('aria-current', 'true');
+      caption.textContent = current.dataset.caption;
+    }
+    player.addEventListener('timeupdate', updateChapter);
+    for (const button of chapters) {
+      button.addEventListener('click', () => {
+        player.currentTime = Number(button.dataset.start);
+        updateChapter();
+        player.play().catch(() => {});
+      });
+    }
+    for (const link of document.querySelectorAll('[data-beam-demo]')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !demo.showModal) return;
+        event.preventDefault();
+        if (!player.src) player.src = link.href;
+        player.currentTime = 0;
+        updateChapter();
+        demo.showModal();
+        updatePreviews();
+        player.play().catch(() => {});
+      });
+    }
+    demo.addEventListener('close', () => {
+      player.pause();
       updatePreviews();
     });
   </script>

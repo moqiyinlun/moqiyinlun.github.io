@@ -64,11 +64,38 @@ section { scroll-margin-top: 24px }
 .talk h3 + p:not(.event) { margin-top: 8px }
 .talk .thumbnail { position: relative; cursor: zoom-in }
 .duration { position: absolute; bottom: 7px; right: 7px; padding: 3px 7px; background: #102232c9; color: white; border-radius: 4px; font: 12px var(--sans) }
-body:has(#media-viewer[open]) { overflow: hidden }
-#media-viewer { border: 0; background: transparent; padding: 0; max-width: 94vw; max-height: 94vh }
-#media-viewer::backdrop { background: #071426e6 }
+body:has(dialog[open]) { overflow: hidden }
+dialog { border: 0; background: transparent; padding: 0; max-width: 94vw; max-height: 94vh }
+dialog::backdrop { background: #071426e6 }
 #media-viewer :is(img,video) { display: block; width: auto; height: auto; max-width: 94vw; max-height: calc(94vh - 48px) }
-#media-viewer button { display: block; margin: 0 0 6px auto; cursor: pointer; border: none; background: #ffffff20; border-radius: 50%; color: white; width: 40px; height: 40px; font: 28px/1 var(--sans) }
+dialog form button { display: block; margin: 0 0 6px auto; cursor: pointer; border: none; background: #ffffff20; border-radius: 50%; color: white; width: 40px; height: 40px; font: 28px/1 var(--sans) }
+
+/* BEAM highlights */
+#beam-demo::backdrop { background: #0a1626f5; backdrop-filter: blur(6px) }
+#beam-demo { width: min(1120px, 94vw, calc((94dvh - 158px) * 16 / 9)); min-width: min(94vw, 480px); color: white; font: 15px/1.4 var(--sans) }
+#beam-demo form { display: flex; align-items: center; gap: 8px; padding-bottom: 6px }
+#beam-title { color: white; font: 600 20px/1.3 var(--sans); letter-spacing: 0 }
+#beam-title span { margin-left: 8px; font-size: 15px; font-weight: 400; color: #d2dfec }
+#beam-demo form button { flex: none; margin-bottom: 0 }
+#beam-demo video { display: block; width: 100%; aspect-ratio: 16/9; background: black }
+.chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px }
+.chapters button { cursor: pointer; background: none; color: #c4d3e3; border: none; border-top: 2px solid #ffffff38; font: inherit; text-align: left; padding: 9px 0 }
+.chapters span { margin-right: 8px; font-variant-numeric: tabular-nums; font-size: .9em }
+.chapters button:hover, .chapters button[aria-current] { color: white; border-color: #88c8ff }
+.chapters button[aria-current] span { color: #88c8ff }
+#beam-caption { margin: 4px 0 0; min-height: 2.8em; color: #e3ebf4 }
+dialog :focus-visible { outline-color: #88c8ff }
+@media (max-width: 640px) {
+  #beam-title span { font-size: 13px; margin-left: 4px }
+  .chapters button { font-size: clamp(11px, 3.2vw, 14px) }
+  .chapters span { display: block; margin-bottom: 2px }
+  #beam-caption { font-size: 14px; min-height: 4.2em }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #beam-demo { width: min(94vw, calc((94dvh - 96px) * 16 / 9)); min-width: min(94vw, 300px) }
+  #beam-caption, .chapters span { display: none }
+  .chapters button { font-size: 12px }
+}
 
 .awards { list-style: none; padding: 0; margin: 14px 0 0 }
 .awards li { display: grid; grid-template-columns: 24% 1fr; column-gap: 3.6%; padding: 6px 0 }
@@ -126,5 +153,5 @@ body:has(#media-viewer[open]) { overflow: hidden }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   .thumbnail img, .thumbnail video { transition: transform .3s }
-  .thumbnail:hover > * { transform: scale(1.035) }
+  a.thumbnail:hover > :is(img, video) { transform: scale(1.035) }
 }
