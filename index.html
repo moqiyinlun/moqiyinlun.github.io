@@ -6,6 +6,11 @@
   <title>Zhehao Shen (沈哲灏) | 4D Reconstruction &amp; Neural Rendering</title>
   <meta name="description" content="Zhehao Shen’s research on 4D reconstruction, human avatars, neural rendering and 3D scene generation. Publications, projects, talks, awards, academic service and contact information.">
   <link rel="stylesheet" href="css/profile.css">
+  <style>
+    .project .thumbnail { align-self: center }
+    .project h3 { margin-bottom: 5px }
+    .project .links { margin-top: 8px }
+  </style>
 </head>
 <body>
   <svg class="icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -180,21 +185,30 @@
 
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
-      <article class="project">
-        <h3>Few-View SHARP</h3>
+      <article class="project" id="mv-sharp">
+        <a class="thumbnail" href="images/home/mv-sharp-demo.mp4" data-demo="mv-sharp" aria-haspopup="dialog" aria-label="Watch the MV-SHARP demo">
+          <video playsinline loop muted preload="none" poster="images/home/mv-sharp.webp" src="images/home/mv-sharp.mp4" aria-hidden="true"></video>
+        </a>
         <div>
+          <h3>MV-SHARP</h3>
           <p>I integrated Depth Anything 3 (DA3) with Apple’s SHARP to extend it from a single image to two or three views. The model predicts a 3D Gaussian scene in one forward pass for novel view synthesis.</p>
           <p class="techniques">Sparse-view reconstruction · Feed-forward inference · Novel view synthesis</p>
+          <div class="links">
+            <a href="images/home/mv-sharp-demo.mp4" data-demo="mv-sharp" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#video-icon"/></svg>Demo</a>
+          </div>
         </div>
       </article>
-      <article class="project">
+      <article class="project" id="panorama-3d">
+        <a class="thumbnail" href="images/home/panorama-3d-demo.mp4" data-demo="panorama-3d" aria-haspopup="dialog" aria-label="Watch the Panorama to 3D demo">
+          <video playsinline loop muted preload="none" poster="images/home/panorama-3d.webp" src="images/home/panorama-3d.mp4" aria-hidden="true"></video>
+        </a>
         <div>
           <h3>Panorama to 3D</h3>
-          <em>Under review</em>
-        </div>
-        <div>
           <p>We generate a complete 3D Gaussian scene from a single panorama. The scene can be rendered along new camera paths, with motion parallax as the camera moves away from the capture point.</p>
           <p class="techniques">Panoramic scene generation · 3D Gaussian splatting · Free-viewpoint rendering</p>
+          <div class="links">
+            <a href="images/home/panorama-3d-demo.mp4" data-demo="panorama-3d" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#video-icon"/></svg>Demo</a> <em>Under review</em>
+          </div>
         </div>
       </article>
     </section>
@@ -312,6 +326,21 @@
 
     // Chapter offsets are in seconds in the edited highlight videos.
     const demos = {
+      'mv-sharp': {
+        title: 'MV-SHARP', subtitle: 'Two-view reconstruction',
+        chapters: [
+          [0, 'Input views', 'Two photographs of the same desk serve as input.'],
+          [3, 'Comparison', 'Direct merge (left) and residual correction (right). The close-ups below show ghosting along the monitor and desk edges.']
+        ]
+      },
+      'panorama-3d': {
+        title: 'Panorama to 3D', subtitle: 'Free-viewpoint rendering',
+        chapters: [
+          [0, 'Panorama', 'A single panorama captures a Paris living room from one spot.'],
+          [3, 'Living room', 'InfiniSplat v3 (left) and our result (right) follow the same camera path. Watch the space between the chairs and the window.'],
+          [19, 'Bedroom', 'The camera moves around the bed, revealing surfaces hidden from the original viewpoint.']
+        ]
+      },
       remix: {
         title: 'REMIX', subtitle: 'Recomposing captured motion',
         chapters: [
@@ -422,8 +451,9 @@
         const subtitle = document.createElement('span');
         subtitle.textContent = info.subtitle;
         title.replaceChildren(info.title, subtitle);
+        chapterList.style.gridTemplateColumns = `repeat(${info.chapters.length}, minmax(0, 1fr))`;
         chapterList.replaceChildren(...info.chapters.map(makeChapter));
-        player.poster = link.closest('.publication').querySelector('video').poster;
+        player.poster = link.closest('.publication, .project').querySelector('video').poster;
         player.src = link.href;
         player.currentTime = 0;
         updateChapter();
